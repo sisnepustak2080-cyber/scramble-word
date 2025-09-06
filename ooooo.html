@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guess the Scramble Word - Futuristic Edition</title>
+
+<!-- Futuristic Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- Global Futuristic Styles --- */
+body, html {
+  margin: 0; padding: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+  color: #0ff;
+  overflow-x: hidden;
+}
+.container {display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; text-align: center;}
+.hidden {display: none;}
+
+/* Neon Glow Text */
+h1, h2 {
+  text-shadow: 0 0 10px #0ff, 0 0 20px #08f, 0 0 40px #0ff;
+}
+
+/* --- Start Screen --- */
+#startScreen {
+  background: linear-gradient(135deg, #000428, #004e92);
+  animation: glowPulse 6s infinite alternate;
+  color: #0ff;
+}
+#startScreen h1 {font-size: 70px;}
+#startScreen button {
+  padding: 20px 50px; font-size: 26px;
+  border: 2px solid #0ff; border-radius: 20px;
+  background: rgba(0,0,0,0.6);
+  color: #0ff; cursor: pointer;
+  box-shadow: 0 0 20px #0ff;
+  transition: all 0.3s;
+}
+#startScreen button:hover {
+  background: #0ff; color: #000;
+  box-shadow: 0 0 30px #0ff, 0 0 60px #0ff;
+}
+
+/* --- Name Screen --- */
+#nameScreen {
+  background: linear-gradient(160deg, #1a2a6c, #000, #0f2027);
+  color: #0ff;
+}
+#nameScreen h2 {
+  font-size: 40px;
+  text-shadow: 0 0 15px #0ff, 0 0 30px #0ff;
+}
+#nameScreen input {
+  font-size: 22px; padding: 12px 20px;
+  border: 2px solid #0ff;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.8);
+  color: #0ff; text-align: center;
+  box-shadow: 0 0 15px #0ff inset;
+}
+#nameScreen input:focus {
+  outline: none;
+  box-shadow: 0 0 25px #0ff, 0 0 50px #0ff;
+}
+#nameScreen button {
+  margin-top: 20px;
+  padding: 15px 40px;
+  font-size: 22px;
+  background: transparent;
+  border: 2px solid #0ff;
+  border-radius: 12px;
+  color: #0ff;
+  text-transform: uppercase;
+  box-shadow: 0 0 15px #0ff;
+  transition: all 0.3s;
+}
+#nameScreen button:hover {
+  background: #0ff; color: #000;
+  box-shadow: 0 0 30px #0ff, 0 0 60px #0ff;
+}
+
+/* --- Warning Screen --- */
+#warningScreen {
+  background: #330000;
+  color: #ff3333;
+}
+#warningScreen h2 {
+  font-size: 32px;
+  text-shadow: 0 0 20px #f00, 0 0 40px #f00;
+}
+#warningScreen button {
+  padding: 15px 30px; font-size: 20px;
+  border-radius: 10px;
+  background: transparent;
+  border: 2px solid #f00;
+  color: #f00;
+  box-shadow: 0 0 20px #f00;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+#warningScreen button:hover {
+  background: #f00; color: #000;
+  box-shadow: 0 0 30px #f00, 0 0 60px #f00;
+}
+
+/* --- Game Screen --- */
+#gameScreen {
+  background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+  color: #0ff;
+}
+/* Scrambled Word with Hologram Flicker */
+#scrambleWord {
+  font-size: 50px; font-weight: bold;
+  margin: 20px 0;
+  letter-spacing: 5px;
+  display: inline-block;
+  color: #0ff;
+  text-shadow: 0 0 10px #0ff, 0 0 20px #08f, 0 0 40px #0ff;
+  animation: holoFlicker 2s infinite;
+}
+@keyframes holoFlicker {
+  0%   { opacity: 1; text-shadow: 0 0 10px #0ff, 0 0 20px #08f; }
+  10%  { opacity: 0.8; text-shadow: 0 0 5px #0ff; }
+  20%  { opacity: 1; text-shadow: 0 0 15px #0ff, 0 0 30px #0ff; }
+  30%  { opacity: 0.7; text-shadow: 0 0 8px #08f; }
+  40%  { opacity: 1; text-shadow: 0 0 20px #0ff, 0 0 40px #0ff; }
+  60%  { opacity: 0.9; }
+  80%  { opacity: 1; text-shadow: 0 0 25px #0ff, 0 0 50px #0ff; }
+  100% { opacity: 1; text-shadow: 0 0 15px #0ff, 0 0 30px #08f; }
+}
+#answerInput {
+  font-size: 22px; padding: 12px 20px;
+  border-radius: 12px; border: 2px solid #0ff;
+  background: rgba(0,0,0,0.7);
+  color: #0ff;
+  text-align: center;
+  box-shadow: 0 0 15px #0ff inset;
+}
+#answerInput:focus {
+  outline: none;
+  box-shadow: 0 0 25px #0ff, 0 0 50px #0ff;
+}
+#submitAnswerBtn {
+  padding: 12px 25px; font-size: 20px;
+  border-radius: 12px;
+  border: 2px solid #0ff;
+  background: transparent;
+  color: #0ff;
+  box-shadow: 0 0 20px #0ff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+#submitAnswerBtn:hover {
+  background: #0ff; color: #000;
+  box-shadow: 0 0 30px #0ff, 0 0 60px #0ff;
+}
+#score {
+  font-size: 24px; font-weight: bold;
+  margin-top: 20px; color: #0f0;
+  text-shadow: 0 0 15px #0f0;
+}
+
+/* --- Timer --- */
+#timerContainer {
+  width: 80%; height: 25px;
+  background: #111;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 20px auto;
+  box-shadow: 0 0 15px #0ff;
+}
+#timerBar {
+  width: 100%; height: 100%;
+  background: linear-gradient(to right, #0f0, #ff0, #f00);
+  transition: width 1s linear;
+  animation: pulseGlow 2s infinite;
+}
+@keyframes pulseGlow {
+  0%   { box-shadow: 0 0 10px #0f0; }
+  50%  { box-shadow: 0 0 20px #ff0; }
+  100% { box-shadow: 0 0 10px #f00; }
+}
+
+/* --- Hard Round Screen --- */
+#hardRoundScreen {
+  background: linear-gradient(-45deg, #000, #111, #222, #333);
+  animation: hardRoundGlow 8s ease infinite;
+  color: #ff0;
+  font-size: 50px;
+  font-weight: bold;
+  text-shadow: 0 0 20px #ff0, 0 0 40px #ff0;
+  animation: holoFlicker 2s infinite;
+}
+
+/* --- End Screen --- */
+#endScreen {
+  background: linear-gradient(135deg, #000, #111, #222);
+  color: #0ff;
+}
+#congratsMessage {
+  font-size: 60px;
+  text-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+}
+#finalScore {
+  font-size: 32px;
+  font-weight: bold;
+}
+#playAgainBtn {
+  padding: 15px 35px; font-size: 24px;
+  background: transparent;
+  border: 2px solid #0ff;
+  border-radius: 12px;
+  color: #0ff;
+  cursor: pointer;
+  box-shadow: 0 0 20px #0ff;
+  transition: all 0.3s;
+}
+#playAgainBtn:hover {
+  background: #0ff; color: #000;
+  box-shadow: 0 0 30px #0ff, 0 0 60px #0ff;
+}
+
+/* --- Animations --- */
+@keyframes glowPulse {
+  from { box-shadow: 0 0 20px #0ff; }
+  to { box-shadow: 0 0 50px #0ff; }
+}
+@keyframes hardRoundGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.shake {animation: shakeAnim 0.5s;}
+@keyframes shakeAnim {
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-10px);}
+  50%{transform:translateX(10px);}
+  75%{transform:translateX(-10px);}
+  100%{transform:translateX(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- Screens -->
+<div class="container" id="startScreen">
+  <h1>Guess the Scramble Word</h1>
+  <button id="startBtn">Start</button>
+</div>
+
+<div class="container hidden" id="nameScreen">
+  <h2>Enter Your Name</h2>
+  <input type="text" id="playerName" placeholder="Your Name">
+  <button id="submitNameBtn">Submit</button>
+</div>
+
+<div class="container hidden" id="warningScreen">
+  <h2>⚠️ Please enter a valid name! ⚠️</h2>
+  <button id="backToNameBtn">Go Back</button>
+</div>
+
+<div class="container hidden" id="hardRoundScreen">
+  <h1 id="hardRoundMessage">🚀 You are entering the Hard Round! 🚀</h1>
+</div>
+
+<div class="container hidden" id="gameScreen">
+  <h2 id="greeting"></h2>
+  <p id="roundInfo">Normal Round</p>
+  <div id="scrambleWord">SCRAMBLED</div>
+  <input type="text" id="answerInput" placeholder="Your guess">
+  <button id="submitAnswerBtn">Submit</button>
+  <p id="score">Score: 0</p>
+  <div id="timerContainer"><div id="timerBar"></div></div>
+</div>
+
+<div class="container hidden" id="endScreen">
+  <h1 id="congratsMessage"></h1>
+  <p id="finalScore"></p>
+  <button id="playAgainBtn">Play Again</button>
+</div>
+
+<!-- Sounds -->
+<audio id="correctSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="wrongSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+<audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+const words=["apple","banana","orange","grape","kiwi","lemon","mango","melon","peach","pear","plum","berry","cherry","apricot","papaya","pineapple","strawberry","blueberry","raspberry","watermelon","fig"];
+let scrambledWords=[], currentWordIndex=0, score=0, playerName="", timer, timeLeft=60;
+const bgMusic=document.getElementById("bgMusic");
+
+// Scramble Function
+function scramble(word){ return word.split('').sort(()=>Math.random()-0.5).join(''); }
+function initScrambleWords(){ scrambledWords=words.map(w=>scramble(w)); }
+
+// Screens
+function startGameScreen(){document.getElementById("startScreen").classList.add("hidden");document.getElementById("nameScreen").classList.remove("hidden");}
+function submitName(){
+  const n=document.getElementById("playerName").value.trim();
+  if(!n){document.getElementById("nameScreen").classList.add("hidden");document.getElementById("warningScreen").classList.remove("hidden");return;}
+  playerName=n;
+  document.getElementById("nameScreen").classList.add("hidden");
+  document.getElementById("gameScreen").classList.remove("hidden");
+  document.getElementById("greeting").innerText=`Hello, ${playerName}!`;
+  initScrambleWords(); showWord();
+  bgMusic.volume=0.3; bgMusic.play().catch(e=>console.log("Autoplay prevented"));
+}
+document.getElementById("backToNameBtn").addEventListener("click",function(){document.getElementById("warningScreen").classList.add("hidden");document.getElementById("nameScreen").classList.remove("hidden");});
+
+// Timer
+function startTimer(){
+  clearInterval(timer); timeLeft=60; updateTimerBar();
+  timer=setInterval(()=>{
+    timeLeft--; updateTimerBar();
+    if(timeLeft<=0){clearInterval(timer);wrongFeedback();currentWordIndex++;showWord();}
+  },1000);
+}
+function updateTimerBar(){const p=(timeLeft/60)*100;document.getElementById("timerBar").style.width=p+'%';}
+
+// Show Word
+function showWord(){
+  if(currentWordIndex===16){
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("hardRoundScreen").classList.remove("hidden");
+    setTimeout(()=>{
+      document.getElementById("hardRoundScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      document.getElementById("roundInfo").innerText = "Hard Round";
+      const w=document.getElementById("scrambleWord");
+      w.innerText = scrambledWords[currentWordIndex];
+      animateScramble(w);
+      document.getElementById("answerInput").value = '';
+      startTimer();
+    },3000);
+    return;
+  }
+  if(currentWordIndex>=words.length){endGame();return;}
+  const w=document.getElementById("scrambleWord");
+  w.innerText=scrambledWords[currentWordIndex];
+  animateScramble(w);
+  document.getElementById("answerInput").value='';
+  startTimer();
+}
+function animateScramble(el){let angle=0; const interval=setInterval(()=>{angle=(angle+5)%360;el.style.transform=`rotate(${Math.sin(angle*Math.PI/180)*5}deg)`;},100); setTimeout(()=>clearInterval(interval),1000);}
+
+// Check Answer
+function checkAnswer(){
+  clearInterval(timer);
+  const a=document.getElementById("answerInput").value.trim().toLowerCase();
+  if(a===words[currentWordIndex]){score+=10;document.getElementById("score").innerText=`Score: ${score}`;document.getElementById('correctSound').play();}
+  else {wrongFeedback();}
+  currentWordIndex++; showWord();
+}
+function wrongFeedback(){document.getElementById('wrongSound').play();document.getElementById("scrambleWord").classList.add("shake");setTimeout(()=>{document.getElementById("scrambleWord").classList.remove("shake");},500);alert(`Wrong! Correct: ${words[currentWordIndex]}`);}
+
+// End Game
+function endGame(){
+  clearInterval(timer);
+  document.getElementById("gameScreen").classList.add("hidden");
+  document.getElementById("endScreen").classList.remove("hidden");
+  const c=document.getElementById("congratsMessage"); c.innerText=`🎉 Congrats ${playerName}! 🎉`;
+  document.getElementById("finalScore").innerText=`Your final score is: ${score} / 210`;
+  bgMusic.pause();
+}
+
+// Restart
+function restartGame(){currentWordIndex=0; score=0; scrambledWords=[]; document.getElementById("endScreen").classList.add("hidden");document.getElementById("startScreen").classList.remove("hidden"); bgMusic.currentTime=0;}
+
+// Events
+document.getElementById("startBtn").addEventListener("click",()=>{startGameScreen();});
+document.getElementById("submitNameBtn").addEventListener("click",submitName);
+document.getElementById("submitAnswerBtn").addEventListener("click",checkAnswer);
+document.getElementById("playAgainBtn").addEventListener("click",restartGame);
+
+});
+</script>
+</body>
+</html>
